@@ -1,0 +1,77 @@
+# 图片伪装加密工具（ImageVault）非商业许可协议
+# ImageVault Non-Commercial Source-Available License v1.0
+
+Copyright (c) 2026 mikugui
+项目地址 / Project: https://github.com/mikugui/ImageVault
+
+> 本许可为「源码公开 + 禁止商用」的非商业许可，并非 OSI 认可的开源许可证。
+> This is a source-available, non-commercial license, not an OSI-approved open-source license.
+
+## 一、中文条款
+
+### 1. 授权范围（仅限非商业用途）
+在遵守本协议全部条款的前提下，作者授予你一项免费的、非排他的、不可再许可的许可，允许你出于**个人学习、研究、教学、公益等非商业目的**：
+- 下载、安装、运行本软件；
+- 复制、研究、修改本软件的源代码，或创建衍生作品；
+- 通过 GitHub Fork、Pull Request 等方式进行非商业分享与协作。
+
+再分发本软件或其衍生作品时，必须保留本协议、原作者署名以及指向本仓库的链接，并明确标注是否经过修改。
+
+### 2. 禁止商业使用
+**未经作者事先书面授权，不得将本软件或其衍生作品（包括源代码、修改版、打包后的可执行文件）用于任何商业目的**，包括但不限于：
+- 出售、出租、付费下载、付费分发，或将其作为付费会员/付费社群权益；
+- 集成到商业软件、商业服务、商业硬件产品或商业解决方案中；
+- 在企业或组织的生产经营活动中使用（含内部商用工具）；
+- 通过广告、流量分成、赞助、引流变现等方式直接或间接获利；
+- 以本软件为基础提供收费的加密、伪装、解密、技术支持或代客处理服务。
+
+如需商业授权，请通过 GitHub Issues 联系作者取得书面许可。
+
+### 3. 禁止违法使用及绕过安全监管
+本软件仅可用于合法、正当的数据封装、个人隐私保护、学习研究与技术交流。**使用者不得利用本软件从事任何违法违规活动，不得利用本软件规避、绕过、破坏或对抗安全监管**，包括但不限于：
+- 绕过或破坏网络安全、数据安全、内容审核、审计溯源、终端安全管理、未成年人保护等法律法规、监管制度或技术措施；
+- 隐匿、传播 malware、勒索软件、病毒、木马、钓鱼程序或其他恶意代码；
+- 隐匿、传播侵权盗版内容、淫秽色情信息、赌博诈骗信息、恐怖主义或极端主义内容，以及任何违反法律法规的信息；
+- 逃避执法机关、监管机构的调查、检查、取证或监管；
+- 伪造证据、冒充他人身份、实施诈骗、敲诈勒索或侵犯他人隐私、商业秘密及其他合法权益；
+- 将伪装图片用于欺骗、诱导或误导他人点击、下载、转账、提供敏感信息。
+
+**任何情况下，本软件不得被解释为允许、鼓励或帮助任何人规避法律监管或实施违法行为。** 一经发现上述行为，本协议授予你的全部许可自动终止，作者并有权向有关部门举报并追究法律责任。
+
+### 4. 安全提示与用户责任
+- 本软件只是把压缩包追加到图片文件末尾并用密码加密；密码为空或密码强度不足时，内容不具备可靠的保密性。
+- 本软件自带的默认密码库仅用于演示与便捷测试，公开且强度有限，正式使用请自行设置并妥善保管强密码。
+- 本地的「密码库」以明文 JSON 形式保存在用户数据目录（`%APPDATA%\ImageVault\passwords.json`），请勿在共享电脑或不可信环境中保存重要密码。
+- 请自行备份原始文件与密码；遗忘密码将无法恢复内容。
+- 请遵守你所在国家或地区的法律法规以及所在平台的服务条款。
+
+### 5. 免责声明
+本软件按「现状」（AS IS）提供，不附带任何明示或默示的保证，包括但不限于适销性、特定用途适用性、准确性、不侵权、无病毒或不会导致数据损坏的保证。
+
+在适用法律允许的最大范围内，**作者及贡献者不对因使用、误用、无法使用本软件或其衍生作品而产生的任何直接、间接、附带、特殊、惩罚性或后果性损失承担责任**，包括但不限于数据丢失、文件损坏、密码泄露、业务中断、利润损失、商誉损失或第三方索赔。
+
+**使用者应自行判断并承担使用本软件的全部风险与责任；因使用或误用本软件引发的一切法律责任、纠纷、行政处罚或第三方索赔，均由使用者自行承担，作者不承担任何相关责任。**
+
+### 6. 第三方组件
+- `7za.exe` 与 `7-Zip-LICENSE.txt` 来自 7-Zip 官方项目，其著作权与许可归 7-Zip 原作者所有，遵守文件 `7-Zip-LICENSE.txt` 中的许可条款。
+- 本软件使用的 Python 第三方库（PySide6、Pillow、py7zr、pyzipper 等）遵循其各自的开源许可；本协议仅适用于本项目作者拥有著作权的部分。
+
+### 7. 协议终止与其他
+- 任何违反本协议第 2、3 条或再分发署名要求的行为，均会导致你依据本协议获得的全部许可自动终止，你应立即停止使用、分发并删除所有副本。
+- 本协议的未授权使用不构成对作者任何权利的放弃；作者保留追究侵权及违法使用责任的权利。
+- 本协议未尽事宜，以中华人民共和国法律为准（不考虑冲突法规则）。
+
+---
+
+## 二、English Summary
+
+This project is **source-available but NOT open-source in the OSI sense** because commercial use is prohibited.
+
+1. **Non-commercial grant.** You may use, study, copy, modify, fork and redistribute this software and its source code free of charge **only for non-commercial purposes** such as personal learning, research, teaching and public-interest activities. Redistributions must keep this license, attribution and a link to this repository.
+2. **No commercial use.** Without prior written permission from the author, you may NOT sell, rent, paywall, redistribute for a fee, bundle into commercial products or paid services, use for internal business operations, monetize via ads/traffic, or offer paid services based on this software.
+3. **No unlawful use / no circumvention of security supervision.** You may NOT use this software to evade, bypass, defeat or interfere with cybersecurity, content moderation, audit tracing, endpoint security, data protection, minor protection, or any other legal/regulatory safeguards; to conceal malware, infringing or illegal content; to evade law enforcement or regulators; or to defraud, impersonate, harass or infringe the rights of others. Any use of this software for such purposes is strictly prohibited and automatically terminates your license; violators bear all legal responsibility.
+4. **No warranty; limitation of liability.** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS ARISING FROM USE OR MISUSE OF THE SOFTWARE. USERS ASSUME ALL RISKS AND LEGAL RESPONSIBILITY FOR THEIR USE OF THE SOFTWARE.
+5. **Third-party components.** `7za.exe` / 7-Zip are governed by their own license (`7-Zip-LICENSE.txt`). Third-party Python packages remain under their respective licenses.
+6. **Termination.** Any violation of the non-commercial or lawful-use terms automatically terminates your rights under this license. For commercial licensing, contact the author via GitHub Issues.
+
+For the authoritative terms, the Chinese section above prevails.

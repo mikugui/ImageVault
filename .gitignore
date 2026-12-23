@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+
+# Local runtime / user data
+图藏设置.json
+settings.json
+passwords.json
+密码库.txt
+*.state.txt
+
+# Local test artifacts
+流程*
+解出*/
+*.tmp
+
+# Release binaries (uploaded to GitHub Releases, not committed to git)
+/图片伪装加密工具.exe
+/图片伪装加密工具_文件夹版.zip
+/ImageVault-*.exe
+/ImageVault-*.zip
