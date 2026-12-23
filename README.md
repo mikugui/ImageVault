@@ -46,25 +46,27 @@
 
 ## 下载
 
-优先推荐从 **GitHub Releases** 下载，下面两个版本功能完全一致，按习惯二选一即可：
+### 百度网盘下载（国内推荐）
 
-| 版本 | 下载文件 | 体积 | 启动耗时* | 使用方式 |
-|---|---|---:|---:|---|
-| **单文件版** | [ImageVault-v2.1-win64-single.exe](https://github.com/mikugui/ImageVault/releases/download/v2.1/ImageVault-v2.1-win64-single.exe) | 31.16 MB | 约 1.0 秒 | 下载后直接双击运行，最省事 |
-| **文件夹版** | [ImageVault-v2.1-win64-folder.zip](https://github.com/mikugui/ImageVault/releases/download/v2.1/ImageVault-v2.1-win64-folder.zip) | 31.13 MB<br>（解压后 72.07 MB） | 约 0.42 秒 | **完整解压 zip**，运行文件夹里的 `图片伪装加密工具.exe`，启动最快 |
-
-> *启动耗时为本项目在 Windows 10/11 x64 上的实测参考值，实际受 CPU、硬盘、杀毒软件和首次冷启动影响。
->
-> **文件夹版注意**：`图片伪装加密工具.exe` 必须和同目录下的 `_internal` 文件夹放在一起，**不要只把 exe 单独复制走**，否则无法运行。
-
-**全部版本 / 历史版本**：[GitHub Releases](https://github.com/mikugui/ImageVault/releases)
-
-**百度网盘备用下载**（分享文件夹：`图片加密`）
+分享文件夹：`图片加密`
 
 - 链接：<https://pan.baidu.com/s/1jcCeh4_LsVWBWiZMq3RY4A?pwd=1dx6>
 - 提取码：`1dx6`
 
 > 网盘为国内备用渠道，更新可能滞后；若网盘内容与 GitHub Releases 不一致，请以 Releases 为准。
+
+### GitHub Releases 下载
+
+下面两个版本功能完全一致，按习惯二选一即可：
+
+| 版本 | 下载文件 | 体积 | 使用方式 |
+|---|---|---:|---|
+| **单文件版** | [ImageVault-v2.1-win64-single.exe](https://github.com/mikugui/ImageVault/releases/download/v2.1/ImageVault-v2.1-win64-single.exe) | 31.16 MB | 下载后直接双击运行，最省事 |
+| **文件夹版** | [ImageVault-v2.1-win64-folder.zip](https://github.com/mikugui/ImageVault/releases/download/v2.1/ImageVault-v2.1-win64-folder.zip) | 31.13 MB<br>（解压后 72.07 MB） | **完整解压 zip**，运行文件夹里的 `图片伪装加密工具.exe`，启动更快 |
+
+> **文件夹版注意**：`图片伪装加密工具.exe` 必须和同目录下的 `_internal` 文件夹放在一起，**不要只把 exe 单独复制走**，否则无法运行。
+
+**全部版本 / 历史版本**：[GitHub Releases](https://github.com/mikugui/ImageVault/releases)
 
 ### 校验值（SHA-256）
 
@@ -147,21 +149,28 @@ Get-FileHash -LiteralPath '.\ImageVault-v2.1-win64-single.exe' -Algorithm SHA256
 
 ---
 
-## 性能实测
+## 压缩速度实测
 
-测试环境：Windows 10/11 x64，PowerShell `Start-Process` + `WaitForInputIdle` 计时，取 3 次结果。不同电脑、硬盘和杀毒软件环境下数值会有差异；程序越大、首次冷启动通常越慢。
+测试对象为真实大文件夹 **`E:\大肥鱼`**：共 **551 个文件、1.90 GB（1940.6 MB）**，其中约 77% 是 PNG（546 MB）、MP4（899 MB）、JPG、MP3 等本身已压缩的媒体文件，另有约 451 MB WAV 音频以及少量 JSON / 文本 / 缓存文件。
 
-### 启动耗时与体积
+测试条件：同一台 Windows 10/11 x64 电脑、同一块 E 盘读写、统一输出 `7z` 格式、启用密码加密（AES-256 + 隐藏文件名 `-mhe=on`）。
 
-| 版本 | 体积 | 启动耗时（3 次实测） |
-|---|---:|---|
-| 旧版完整单文件包（优化前对照） | 57.40 MB | 1.98 s / 1.99 s |
-| **v2.1 单文件版** | **31.16 MB** | **0.99 s / 1.01 s / 1.03 s** |
-| **v2.1 文件夹版**（解压后） | 72.07 MB（zip 31.13 MB） | **0.42 s / 0.42 s / 0.43 s** |
+| 方案 | 压缩方式 | 耗时 | 平均处理速度 | 输出体积 |
+|---|---|---:|---:|---:|
+| **本软件 v2.1（默认内置 7-Zip 引擎）** | 智能识别 → 仅加密存储（`-mx=0`） | **7.5 – 7.6 秒**（界面任务计时）<br>直接调用内置 `7za.exe` 为 5.8 秒 | **约 255 MB/s** | 2038.9 MB |
+| Bandizip 命令行 `bz.exe` | 仅存储（`-l:0`） | 11.6 秒 | 约 167 MB/s | 2038.9 MB |
+| Bandizip 命令行 `bz.exe` | 标准压缩（`-l:5`） | 122.6 秒 | 约 16 MB/s | 1864 MB |
 
-优化手段：从打包清单中去掉未使用的大型依赖（OpenGL 软件渲染库约 20 MB、numpy 及 OpenBLAS 约 25 MB、Qt 多语言翻译包、QtNetwork/QtSvg、AVIF 插件等），同时保留界面、图片预览、加密、7z/zip 压缩解压全部功能。单文件版启动时仍需把内部组件解包到系统临时目录，因此启动速度存在物理下限；追求极致启动速度请使用文件夹版。
+> 说明：本软件耗时取自界面任务计时（从开始任务到显示「完成」，不含选择文件夹时的目录扫描）；Bandizip 为命令行进程总耗时。不同 CPU、硬盘、杀毒软件与实时扫描策略会导致数值浮动。
 
-### 加密 / 压缩 / 解压流程
+### 为什么这个测试里这么快？
+
+- **智能跳过无效压缩**：视频、图片、音频、Office 文档、常见压缩包等本身已压缩的格式再压几乎不会变小，只会白耗 CPU。程序检测到内容以这类文件为主（占比 ≥ 65%）时，自动切换为「只加密不压缩」（store）模式，直接走磁盘读写 + AES-256 加密。
+- **对比 Bandizip 标准压缩**：Bandizip `-l:5` 仍会花时间尝试压缩 PNG / MP4 等不可压缩数据，122.6 秒里有大量无效计算；本软件在同一批素材上 7.5 秒完成加密压缩，输出体积与 Bandizip 的「仅存储」模式一致。
+- **可压缩内容（文档 / 代码 / 素材工程等）**：自动使用 7-Zip 原生多线程 LZMA2 压缩（level 5），速度取决于 CPU 与磁盘；此时不会走 store 模式。
+- **如需本机 Bandizip 压缩**：已安装 Bandizip 时，可在「设置 → 压缩引擎」切换为 Bandizip。
+
+### 小文件流程测试
 
 测试素材：4 张 JPG（合计约 1.2 MB）+ 一张 3840 × 2160 封面 JPG。
 
@@ -170,13 +179,6 @@ Get-FileHash -LiteralPath '.\ImageVault-v2.1-win64-single.exe' -Algorithm SHA256
 | 图片加密（生成伪装 JPG） | 约 0.3 – 0.7 s | 约 0.3 s |
 | 普通压缩为加密 7z | 约 0.5 s | 约 0.2 s |
 | 从伪装图片解压还原 4 张图片 | 约 0.4 s | 约 0.2 s |
-
-### 大文件夹压缩说明
-
-- 7z 引擎使用 7-Zip 原生多线程 LZMA2 压缩
-- 对视频、音乐、图片、Office 文档、常见压缩包等**本身已压缩格式**，程序会自动识别并切换为「只加密不压缩」（store）模式，避免无效压缩耗时
-- 实际大文件速度主要取决于 CPU、SSD 读取速度、加密密码开销以及杀毒软件实时扫描
-- 如需与 Bandizip 一致的速度表现：本机已安装 Bandizip 时，可在「设置 → 压缩引擎」中切换为 Bandizip
 
 ### 功能自测
 
