@@ -60,22 +60,21 @@
 
 ### 百度网盘下载（国内推荐）
 
-分享文件夹：`图片加密`
+- 链接：<https://pan.baidu.com/s/1smE6-5Isx4c6NgoTJRHz4g?pwd=tptt>
+- 提取码：`tptt`
 
-- 链接：<https://pan.baidu.com/s/1jcCeh4_LsVWBWiZMq3RY4A?pwd=1dx6>
-- 提取码：`1dx6`
-
-> 网盘为国内备用渠道，更新可能滞后；如果网盘内还不是 v2.8.0，请先在 GitHub Releases 获取最新版，或由网盘分享者同步更新。
+> 网盘为国内备用渠道，更新可能滞后；如果网盘内还不是 v2.8.0，请先在 GitHub Releases 获取最新版。
 
 ### GitHub Releases 下载
 
-当前新版为 **FilePack v2.8.0**（单文件 exe）：
+当前新版为 **FilePack v2.8.0**，同时提供单文件版与文件夹版：
 
 | 版本 | 下载文件 | 体积 | 说明 |
 |---|---|---:|---|
-| **v2.8.0 单文件版** | [FilePack-v2.8.0-win64.exe](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64.exe) | 32.39 MB | 下载后直接双击运行，无需解压；本次仅提供单文件版 |
+| **v2.8.0 单文件版** | [FilePack-v2.8.0-win64.exe](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64.exe) | 32.39 MB | 单个 exe，下载后直接双击运行，无需解压；首次启动会稍慢 |
+| **v2.8.0 文件夹版** | [FilePack-v2.8.0-win64-folder.zip](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64-folder.zip) | 45.05 MB（解压后约 105.9 MB） | 解压后运行文件夹里的 `FilePack.exe`；启动更快，需保留整个文件夹 |
 
-> **为什么只有一个 exe？** 软件是 PyInstaller 打包的单文件程序，第一次启动需要把运行组件解压到临时目录，启动会比后续稍慢，属正常现象。单文件版和旧版文件夹版功能一致，运行产生的设置与密码库都保存在 `%APPDATA%\ImageVault`，不会写到桌面或 exe 旁边。
+> **怎么选？** 单文件版适合只拷贝一个文件；文件夹版把运行组件放在 `_internal` 目录中，不需要每次启动都解压到临时目录，启动更快，但移动或分享时必须带上整个文件夹，不能只单独拿走 exe。两版功能一致，设置与密码库都保存在 `%APPDATA%\ImageVault`，不会写到桌面或 exe 旁边。
 >
 > **旧版本**：此前的 ImageVault v2.1 版本仍保留在 [GitHub Releases](https://github.com/mikugui/ImageVault/releases) 历史记录中。
 
@@ -86,12 +85,15 @@
 | 文件 | SHA-256 |
 |---|---|
 | `FilePack-v2.8.0-win64.exe` | `898ACAA1056F1694A274B5EED3308E206124DDBAE20C2409CDA15E37C2793BB5` |
+| `FilePack-v2.8.0-win64-folder.zip` | `85E1A2CE0EE96CAF3AE55189B04AB3C4EC1CAB9672B4AF4BF563322072AD46CB` |
+| 文件夹版内 `FilePack.exe` | `9C5B838258426FD3081AFC45202D29A0824CA108A29AA9D70FF19854FDADAD49` |
 | 随包内置 `7za.exe`（7-Zip Extra 26.06） | `DD3757F31C97E33776F2590317D4FB12F2DA075DB3DBB1E3F94D0F2A01D84FFA` |
 
 PowerShell 校验命令：
 
 ```powershell
 Get-FileHash -LiteralPath '.\FilePack-v2.8.0-win64.exe' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\FilePack-v2.8.0-win64-folder.zip' -Algorithm SHA256
 ```
 
 > 本程序为个人项目，未购买商业代码签名证书，Windows SmartScreen 或部分杀毒软件可能提示「未知发布者」或误报。请核对 SHA-256；如不放心，可按下方「从源码运行」自行运行或打包。
@@ -239,7 +241,7 @@ Get-FileHash -LiteralPath '.\FilePack-v2.8.0-win64.exe' -Algorithm SHA256
 - 空密码批量队列隐藏任务通过
 - 密码库 DPAPI 保护、旧明文密码库迁移、旧版主密码密码库恢复及删除确认/剪贴板清理全部通过
 - 浅色 / 深色主题截图、运行时互相切换、三语界面与英文设置窗口显示正常
-- 打包后的单文件 exe 同样通过核心自测、界面启动、深色设置与空密码压缩测试
+- 打包后的单文件 exe 与文件夹版 exe 均通过核心自测，界面启动正常；单文件版另完成深色设置与空密码压缩测试
 
 ---
 
@@ -313,6 +315,7 @@ pyinstaller --noconfirm --clean --onefile --windowed `
 ImageVault/
 ├─ FilePack.py                  # 主程序源码（PySide6，v2.8.0）
 ├─ FilePack.exe                 # 发布用单文件程序（通过 GitHub Releases 提供，不提交进 git）
+├─ FilePack-v2.8.0-win64-folder.zip  # 发布用文件夹版压缩包（通过 GitHub Releases 提供，不提交进 git）
 ├─ requirements.txt             # Python 依赖
 ├─ 7za.exe                      # 7-Zip Extra 26.06 官方命令行引擎（随包内置）
 ├─ 7-Zip-LICENSE.txt            # 7-Zip 官方许可全文
@@ -340,7 +343,7 @@ ImageVault/
 ## 常见问题
 
 **Q：v2.8.0 有文件夹版吗？**  
-本次只发布单文件 exe（`FilePack-v2.8.0-win64.exe`），没有新的文件夹版；旧版 v2.1 的文件夹版仅保留在 Releases 历史记录中。
+有。v2.8.0 同时提供单文件版（`FilePack-v2.8.0-win64.exe`）和文件夹版（`FilePack-v2.8.0-win64-folder.zip`）。文件夹版解压后双击文件夹里的 `FilePack.exe` 运行，启动比单文件版快；移动或分享时请保留整个文件夹，不要只单独拿走 exe。
 
 **Q：需要另外安装 7-Zip 或 Bandizip 吗？**  
 不需要。默认使用随软件打包的内置 7-Zip 26.06。只有你在设置里主动切换到 Bandizip / 系统 7-Zip 时才需要本机安装对应软件。
@@ -348,8 +351,8 @@ ImageVault/
 **Q：密码留空会怎样？**  
 密码框允许留空，程序不会强制要求密码，也没有长度限制；此时隐藏和压缩都按**未加密**处理（仅伪装/普通压缩），完成弹窗会明确显示「未加密」。需要保护内容时请自行设置密码。
 
-**Q：为什么第一次打开 exe 有点慢？**  
-这是 PyInstaller 单文件版的正常现象：每次启动需要把内置运行组件释放到临时目录，第一次或系统刚启动后会更明显一些。设置与密码库保存在 `%APPDATA%\ImageVault`，不会在桌面生成文件。
+**Q：为什么单文件版第一次打开 exe 有点慢？**  
+这是 PyInstaller 单文件版的正常现象：每次启动需要把内置运行组件释放到临时目录，第一次或系统刚启动后会更明显一些。文件夹版不需要重复释放组件，启动更快。设置与密码库保存在 `%APPDATA%\ImageVault`，不会在桌面生成文件。
 
 **Q：设置和密码库保存在哪里？**  
 `%APPDATA%\ImageVault\settings.json` 与 `%APPDATA%\ImageVault\passwords.json`。密码库文件受 Windows DPAPI 保护，不在桌面生成 `密码库.txt`。
@@ -358,7 +361,7 @@ ImageVault/
 普通图片查看器只能看到封面图；部分解压软件能否直接识别附加在图片尾部的归档取决于其实现。最可靠的方式是用本软件选择这张图片还原；部分平台重新压缩图片会导致附加数据丢失。
 
 **Q：会被杀毒软件报毒吗？**  
-PyInstaller 单文件程序被个别杀毒软件误报较常见；程序未购买商业代码签名证书，Windows SmartScreen 可能提示「未知发布者」。源码完全公开，可自行审阅或从源码运行；发布包 SHA-256 见上文，请核对后使用。
+PyInstaller 打包程序被个别杀毒软件误报较常见；程序未购买商业代码签名证书，Windows SmartScreen 可能提示「未知发布者」。源码完全公开，可自行审阅或从源码运行；发布包 SHA-256 见上文，请核对后使用。
 
 ---
 
