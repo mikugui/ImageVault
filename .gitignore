@@ -16,9 +16,12 @@ passwords.json
 流程*
 解出*/
 *.tmp
+selftest.json
 
 # Release binaries (uploaded to GitHub Releases, not committed to git)
 /图片伪装加密工具.exe
 /图片伪装加密工具_文件夹版.zip
 /ImageVault-*.exe
 /ImageVault-*.zip
+/FilePack.exe
+/FilePack-*.exe
