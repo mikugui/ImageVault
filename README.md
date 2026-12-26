@@ -1,7 +1,18 @@
-# FilePack · 图片伪装加密与压缩工具
+# FilePack · 图片 / PDF / 视频 / 音频加密与压缩工具
 
-> 把文件 / 文件夹压缩加密后「藏」进一张还能正常打开的图片（或 PDF、音视频载体）里。  
+> 把文件 / 文件夹加密压缩后「藏」进一张还能正常打开的图片、PDF、视频或音频里。  
 > Windows 本地小工具，离线可用，内置 7-Zip 26.06，支持 7z / zip、AES-256 加密、隐藏文件名与分卷。
+
+### 支持哪些载体（核心特性）
+
+| 载体类型 | 支持格式 |
+|---|---|
+| **图片** | jpg / jpeg / png / bmp / gif / webp / tif / tiff |
+| **PDF** | pdf |
+| **视频** | mp4 / m4v / mov / mkv / avi / webm |
+| **音频** | mp3 / wav / flac / m4a / aac / ogg |
+
+> 非图片载体不解码预览，只作为隐藏容器，输出后保持原文件外观。
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?logo=windows&logoColor=white)
 ![Version](https://img.shields.io/badge/version-v2.8.0-blue)
