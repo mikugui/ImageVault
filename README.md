@@ -83,7 +83,7 @@
 | 版本 | 下载文件 | 体积 | 说明 |
 |---|---|---:|---|
 | **v2.8.0 单文件版** | [FilePack-v2.8.0-win64.exe](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64.exe) | 32.39 MB | 单个 exe，下载后直接双击运行，无需解压；首次启动会稍慢 |
-| **v2.8.0 文件夹版** | [FilePack-v2.8.0-win64-folder.zip](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64-folder.zip) | 45.05 MB（解压后约 105.9 MB） | 解压后运行文件夹里的 `FilePack.exe`；启动更快，需保留整个文件夹 |
+| **v2.8.0 文件夹版** | [FilePack-v2.8.0-win64-folder.zip](https://github.com/mikugui/ImageVault/releases/download/v2.8.0/FilePack-v2.8.0-win64-folder.zip) | 32.26 MB（解压后约 74.36 MB） | 解压后运行文件夹里的 `FilePack.exe`；启动更快，需保留整个文件夹 |
 
 > **怎么选？** 单文件版适合只拷贝一个文件；文件夹版把运行组件放在 `_internal` 目录中，不需要每次启动都解压到临时目录，启动更快，但移动或分享时必须带上整个文件夹，不能只单独拿走 exe。两版功能一致，设置与密码库都保存在 `%APPDATA%\ImageVault`，不会写到桌面或 exe 旁边。
 >
@@ -95,9 +95,9 @@
 
 | 文件 | SHA-256 |
 |---|---|
-| `FilePack-v2.8.0-win64.exe` | `898ACAA1056F1694A274B5EED3308E206124DDBAE20C2409CDA15E37C2793BB5` |
-| `FilePack-v2.8.0-win64-folder.zip` | `85E1A2CE0EE96CAF3AE55189B04AB3C4EC1CAB9672B4AF4BF563322072AD46CB` |
-| 文件夹版内 `FilePack.exe` | `9C5B838258426FD3081AFC45202D29A0824CA108A29AA9D70FF19854FDADAD49` |
+| `FilePack-v2.8.0-win64.exe` | `3C45A2CC56B42360DDDF02A80C526C5D28F432DCEC2803F46FE030D89BEC887F` |
+| `FilePack-v2.8.0-win64-folder.zip` | `00E3E3416FF109C305884EBE5598C44DC054ECF5CC7A1AEF0217D5E30E83981B` |
+| 文件夹版内 `FilePack.exe` | `0FB70CBF0175C1FE93EFB2EB89C1EE1E55520688069299330B6D3FA7C2A02F89` |
 | 随包内置 `7za.exe`（7-Zip Extra 26.06） | `DD3757F31C97E33776F2590317D4FB12F2DA075DB3DBB1E3F94D0F2A01D84FFA` |
 
 PowerShell 校验命令：

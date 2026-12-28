@@ -7028,6 +7028,12 @@ def run_gui():
     fnt.setFamilies([FONT, "Microsoft YaHei", "Segoe UI", "Arial"])
     fnt.setPointSize(10)
     app.setFont(fnt)
+    try:
+        icon_file = resource_path(os.path.join("assets", "FilePack.ico"))
+        if os.path.exists(icon_file):
+            app.setWindowIcon(QIcon(icon_file))
+    except Exception:
+        pass
     app.setStyleSheet(theme_stylesheet(load_settings().get("theme", "light")))
     try:
         _theme_watcher = _ThemeShowWatcher(app)
